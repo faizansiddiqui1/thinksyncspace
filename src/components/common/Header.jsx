@@ -229,6 +229,7 @@ function readMarketplaceSearchPreference() {
 function getCityFromPathname(pathname = "") {
   const firstSegment = String(pathname || "").split("/").filter(Boolean)[0] || "";
   const nonCityRoutes = new Set([
+    "about",
     "admin",
     "blogs",
     "bookings",
@@ -294,6 +295,7 @@ const Header = () => {
     { label: "Browse", href: "/spaces", icon: "BuildingOfficeIcon" },
     { label: "Consultants", href: "/consultants", icon: "UserGroupIcon" },
     { label: "Blogs", href: "/blogs", icon: "BookOpenIcon" },
+    { label: "About Us", href: "/about", icon: "InformationCircleIcon" },
     { label: "Support", href: "/support", icon: "QuestionMarkCircleIcon" },
   ];
 
@@ -666,6 +668,14 @@ const Header = () => {
 
                   {isSolutionsOpen && renderSolutionsMegaMenu()}
                 </div>
+
+                <Link
+                  href="/about"
+                  aria-current={pathname === "/about" ? "page" : undefined}
+                  className="whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-white hover:text-primary aria-[current=page]:text-primary"
+                >
+                  About Us
+                </Link>
 
                 {!isLoggedIn && (
                   <>

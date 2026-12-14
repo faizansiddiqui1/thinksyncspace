@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Building2, Search, Sparkles } from "lucide-react";
 import { getCities } from "@/lib/api";
@@ -179,6 +180,11 @@ export default function HomeCitySelector() {
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#f8fafc_0%,_#ffffff_45%,_#f8fafc_100%)] text-slate-900">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <nav aria-label="Company" className="mb-3 flex justify-end">
+          <Link href="/about" className="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white hover:text-primary">
+            About Us
+          </Link>
+        </nav>
         <div className="mb-8 rounded-[28px] border border-slate-200 bg-white/80 p-6 shadow-[0_10px_40px_rgba(15,23,42,0.06)] backdrop-blur md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">

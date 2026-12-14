@@ -133,6 +133,7 @@ const Footer = () => {
 
   const footerLinks: Record<string, FooterLink[]> = {
     company: [
+      { label: 'About Us', href: '/about' },
       { label: 'Book on Demand', href: getMarketplaceRoute(selectedCitySlug, 'short_term') },
       { label: 'Long Term Leasing', href: getMarketplaceRoute(selectedCitySlug, 'long_term') },
       { label: 'Private Office', href: getMarketplaceRoute(selectedCitySlug, 'private_office') },
