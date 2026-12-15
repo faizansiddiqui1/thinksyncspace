@@ -1,24 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Building2, CalendarDays, Check,
-  ChevronDown, Compass, Handshake, MapPin, Target,
+  ArrowRight, ArrowUpRight, Building2, CalendarDays, Check,
+  Compass, MapPin, Target,
 } from "lucide-react";
 import Header from "@/components/common/Header";
+import AboutDetails from "./AboutDetails";
 import Footer from "@/app/components/Footer";
 
 export const metadata = {
   title: "About ThinkSync Space",
   description:
-    "Meet the founder and discover the story behind ThinkSync Space, a Mumbai-first marketplace for flexible workspaces and business services across India.",
+    "Discover flexible workspaces, virtual offices, startup mentorship, networking, and business advisory services with ThinkSync Space.",
 };
-
-const sections = [
-  ["Our story", "story"],
-  ["Workspace solutions", "solutions"],
-  ["Our ventures", "ventures"],
-  ["Our values", "values"],
-];
 
 const solutions = [
   {
@@ -103,23 +97,21 @@ export default function AboutPage() {
     <div className="min-h-screen bg-[#fcf9f4] text-[#27221e]">
       <Header />
       <main className="[&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">
-        <section aria-labelledby="about-title" className={`${container} grid gap-7 pb-8 pt-6 sm:gap-10 sm:pb-12 sm:pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14 lg:pb-14 lg:pt-14`}>
+        <section aria-labelledby="about-title" className={`${container} grid gap-7 pb-8 pt-6 sm:gap-10 sm:pb-12 sm:pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14 lg:pb-14 lg:pt-14`}>
           <div>
             <p className={eyebrow}>About ThinkSync Space</p>
             <h1 id="about-title" className="mt-3 text-[clamp(2.65rem,5.2vw,5.4rem)] font-semibold leading-[0.96] tracking-[-0.045em] sm:mt-4">
               Connecting people, spaces <span className="inline-block text-[#a34326]">&amp; possibilities.</span>
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-stone-700 sm:text-lg">
-              ThinkSync Space helps independent professionals, startups, and enterprises discover, compare, book, and manage workspaces that fit the way they work.
+              ThinkSync Space helps independent professionals, startups, and enterprises discover, compare, book, and manage workspaces that fit the way they work. Whether you are a solo founder looking for a productive desk, a growing startup building a team, or an established company expanding into new markets, we connect you with flexible environments designed for focus, collaboration, and growth.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7 sm:gap-y-3">
               <Link href="/spaces" className={primaryButton}>
                 Explore workspaces <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <a href="#story" className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-stone-800 underline-offset-4 hover:text-[#a34326] hover:underline">
-                Read our story <ArrowDown className="size-4" aria-hidden="true" />
-              </a>
             </div>
+            <AboutDetails />
           </div>
 
           <figure className="overflow-hidden rounded-[1.5rem] border border-[#eaded1] bg-white shadow-[0_16px_40px_-30px_rgba(74,38,20,0.45)] sm:rounded-[1.75rem]">
@@ -140,62 +132,15 @@ export default function AboutPage() {
           </figure>
         </section>
 
-        <nav aria-label="On this page" className="border-y border-[#eaded1] bg-[#f5ede2]">
-          <ul className={`${container} grid grid-cols-2 gap-x-2 gap-y-1 py-2 sm:grid-cols-4`}>
-            {sections.map(([label, id]) => (
-              <li key={id}>
-                <a href={`#${id}`} className="group flex min-h-11 items-center justify-between gap-1.5 rounded-lg px-2 text-sm font-semibold text-stone-800 transition-colors hover:bg-white hover:text-[#a34326] sm:px-3 sm:text-base">
-                  {label}
-                  <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#a34326] motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <section id="story" aria-labelledby="story-title" className={`${container} grid scroll-mt-36 gap-8 py-14 md:grid-cols-[1.1fr_0.9fr] md:items-start lg:gap-16 lg:py-20`}>
-          <div>
-            <p className={eyebrow}>Our story</p>
-            <h2 id="story-title" className={sectionHeading}>From tradition to transformation</h2>
-            <p className="mt-5 text-lg leading-relaxed text-stone-700">
-              Our journey started with Hasmukh Sweets, where serving customers taught us the value of quality, authenticity, and lasting relationships.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-stone-700">
-              We bring those same principles to ThinkSync Space. Starting in Mumbai, we’re bringing flexible workspace discovery, booking, and professional services together on one platform. We’re also preparing to introduce Mumbai Snacks, our next food venture.
-            </p>
-          </div>
-
-          <aside aria-labelledby="founder-name" className="rounded-[1.5rem] border border-[#e7d6c5] bg-[#f5e9dc] p-5 sm:p-8">
-            <div className="flex items-center gap-4">
-              <div aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-[#a34326] font-heading text-2xl font-semibold text-white sm:size-16 sm:text-3xl">NS</div>
-              <div>
-                <p className={eyebrow}>Our founder</p>
-                <h3 id="founder-name" className="mt-1 text-3xl font-semibold leading-none tracking-tight">Mr. Nilesh Shah</h3>
-              </div>
-            </div>
-            <p className="mt-4 font-semibold text-stone-700">Entrepreneur &amp; Founder, ThinkSync Space</p>
-            <p className="mt-4 leading-relaxed text-stone-700">
-              Drawing on his experience in the food industry, Nilesh is building a marketplace where providers and businesses can connect through technology, transparent information, and personalised support.
-            </p>
-          </aside>
-        </section>
-
-        <section aria-label="Our mission and vision" className="bg-[#203e32] text-white">
-          <div className={`${container} grid gap-8 py-12 md:grid-cols-2 md:gap-12 lg:py-14`}>
+        <section id="vision" aria-labelledby="vision-title" className="bg-[#203e32] text-white">
+          <div className={`${container} grid gap-5 py-12 md:grid-cols-[1fr_2fr] md:items-center lg:py-14`}>
             <div>
               <Target className="size-7 text-[#f2be9c]" aria-hidden="true" />
-              <h2 className="mt-3 text-3xl font-semibold text-white">Our mission</h2>
-              <p className="mt-2 max-w-xl text-lg leading-relaxed text-[#e5ede6]">
-                Make professional, flexible workspaces easier to find and access through technology, partnerships, and personalised support.
-              </p>
+              <h2 id="vision-title" className="mt-3 text-4xl font-semibold text-white">Our Vision</h2>
             </div>
-            <div className="border-t border-white/20 pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-0">
-              <Handshake className="size-7 text-[#f2be9c]" aria-hidden="true" />
-              <h2 className="mt-3 text-3xl font-semibold text-white">Our vision</h2>
-              <p className="mt-2 max-w-xl text-lg leading-relaxed text-[#e5ede6]">
-                Build one of India’s most trusted workspace marketplaces, where businesses, providers, consultants, and entrepreneurs can connect and grow together.
-              </p>
-            </div>
+            <p className="max-w-3xl text-lg leading-relaxed text-[#e5ede6]">
+              We believe the right workspace removes friction from doing business. By combining flexible office solutions with hands-on business services and community-driven networking, ThinkSync Space empowers businesses of every size to stay agile, stay connected, and focus on what they do best.
+            </p>
           </div>
         </section>
 
