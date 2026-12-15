@@ -44,28 +44,6 @@ const solutions = [
   },
 ];
 
-const ventures = [
-  {
-    name: "Hasmukh Sweets",
-    category: "Indian sweets & traditional food",
-    description: "Traditional Indian sweets made for everyday moments and special celebrations.",
-    href: "https://hasmukhsweets.com",
-  },
-  {
-    name: "ThinkSync Space",
-    category: "Workspace & commercial real estate",
-    description: "A digital marketplace that pairs flexible workspace discovery with professional consulting.",
-    href: "/spaces",
-    featured: true,
-  },
-  {
-    name: "Mumbai Snacks",
-    category: "Coming soon",
-    description: "An upcoming food venture inspired by Mumbai’s snack culture and authentic local flavours.",
-    href: "https://mumbaisnacks.com",
-  },
-];
-
 const values = [
   ["Trust & transparency", "Communicate clearly and build relationships people can rely on."],
   ["Customer first", "Start with what each customer needs from a workspace."],
@@ -144,31 +122,6 @@ export default function AboutPage() {
                 </ul>
               </div>
             ))}
-          </div>
-        </section>
-
-        <section id="ventures" aria-labelledby="ventures-title" className="scroll-mt-36 border-y border-[#eaded1] bg-[#f5e9dc] py-14 lg:py-20">
-          <div className={container}>
-            <p className={eyebrow}>Our ventures</p>
-            <h2 id="ventures-title" className={sectionHeading}>From Indian sweets to flexible workspaces</h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {ventures.map(({ name, category, description, href, featured = false }) => (
-                <article key={name} className={`flex flex-col rounded-[1.5rem] border p-6 ${featured ? "border-[#203e32] bg-[#203e32] text-white" : "border-[#e7d6c5] bg-[#fcf9f4]"}`}>
-                  <p className={featured ? "font-caption text-xs font-bold uppercase tracking-[0.18em] text-[#f2be9c]" : eyebrow}>{category}</p>
-                  <h3 className="mt-2 text-3xl font-semibold">{name}</h3>
-                  <p className={`mb-4 mt-2 leading-relaxed ${featured ? "text-[#e5ede6]" : "text-stone-700"}`}>{description}</p>
-                  {featured ? (
-                    <Link href={href} className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-sm font-semibold text-white underline-offset-4 hover:underline">
-                      Explore {name} <ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
-                  ) : (
-                    <a href={href} className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-sm font-semibold text-[#a34326] underline-offset-4 hover:underline">
-                      Explore {name} <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 
