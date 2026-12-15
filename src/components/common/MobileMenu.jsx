@@ -151,6 +151,7 @@ const MobileMenu = ({ isOpen, onClose, navigationItems, currentPath, solutionGro
           <div className="p-6 bg-gray-50 dark:bg-slate-800/50 border-t border-gray-100 dark:border-white/5">
             <Link
               href={cta.href}
+              prefetch={cta.href === "/list-space" ? false : null}
               onClick={onClose}
               className="flex items-center justify-center w-full py-4 bg-primary text-white rounded-2xl font-bold shadow-xl shadow-primary/20 active:scale-95 transition-transform"
             >

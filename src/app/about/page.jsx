@@ -1,11 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, Building2, CalendarDays, Check,
-  Compass, MapPin, Target,
+  Compass,
 } from "lucide-react";
 import Header from "@/components/common/Header";
-import AboutDetails from "./AboutDetails";
+import AboutHero from "./AboutDetails";
 import Footer from "@/app/components/Footer";
 
 export const metadata = {
@@ -90,55 +89,20 @@ const benefits = [
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12";
 const eyebrow = "font-caption text-xs font-bold uppercase tracking-[0.18em] text-[#a34326]";
 const sectionHeading = "mt-2 text-pretty text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl";
-const primaryButton = "inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-full bg-[#a34326] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#86351e] focus-visible:outline-[#a34326]";
-
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#fcf9f4] text-[#27221e]">
       <Header />
       <main className="[&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">
-        <section aria-labelledby="about-title" className={`${container} grid gap-7 pb-8 pt-6 sm:gap-10 sm:pb-12 sm:pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14 lg:pb-14 lg:pt-14`}>
-          <div>
-            <p className={eyebrow}>About ThinkSync Space</p>
-            <h1 id="about-title" className="mt-3 text-[clamp(2.65rem,5.2vw,5.4rem)] font-semibold leading-[0.96] tracking-[-0.045em] sm:mt-4">
-              Connecting people, spaces <span className="inline-block text-[#a34326]">&amp; possibilities.</span>
-            </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-stone-700 sm:text-lg">
-              ThinkSync Space helps independent professionals, startups, and enterprises discover, compare, book, and manage workspaces that fit the way they work. Whether you are a solo founder looking for a productive desk, a growing startup building a team, or an established company expanding into new markets, we connect you with flexible environments designed for focus, collaboration, and growth.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7 sm:gap-y-3">
-              <Link href="/spaces" className={primaryButton}>
-                Explore workspaces <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <AboutDetails />
-          </div>
+        <AboutHero container={container} eyebrow={eyebrow} />
 
-          <figure className="overflow-hidden rounded-[1.5rem] border border-[#eaded1] bg-white shadow-[0_16px_40px_-30px_rgba(74,38,20,0.45)] sm:rounded-[1.75rem]">
-            <div className="relative aspect-[3/2] bg-[#e8dbca] lg:aspect-[1.42]">
-              <Image
-                src="/about/mumbai-coworking.webp"
-                alt="Illustration of professionals collaborating around a table in a Mumbai coworking studio"
-                fill
-                priority
-                sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-stone-700 sm:px-5">
-              <MapPin aria-hidden="true" className="size-[18px] shrink-0 text-[#a34326]" />
-              Starting in Mumbai, with a vision for India
-            </figcaption>
-          </figure>
-        </section>
-
-        <section id="vision" aria-labelledby="vision-title" className="bg-[#203e32] text-white">
+        <section id="vision" aria-labelledby="vision-title" className="border-y border-[#e8ddcd] bg-[#f3ece1]">
           <div className={`${container} grid gap-5 py-12 md:grid-cols-[1fr_2fr] md:items-center lg:py-14`}>
             <div>
-              <Target className="size-7 text-[#f2be9c]" aria-hidden="true" />
-              <h2 id="vision-title" className="mt-3 text-4xl font-semibold text-white">Our Vision</h2>
+              <div aria-hidden="true" className="h-0.5 w-12 bg-[#a34326]" />
+              <h2 id="vision-title" className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Our Vision</h2>
             </div>
-            <p className="max-w-3xl text-lg leading-relaxed text-[#e5ede6]">
+            <p className="max-w-3xl text-lg leading-relaxed text-stone-700">
               We believe the right workspace removes friction from doing business. By combining flexible office solutions with hands-on business services and community-driven networking, ThinkSync Space empowers businesses of every size to stay agile, stay connected, and focus on what they do best.
             </p>
           </div>
@@ -244,7 +208,7 @@ export default function AboutPage() {
               <Link href="/spaces" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-[#8a371f] transition-colors hover:bg-[#f5e9dc] focus-visible:outline-white">
                 Explore workspaces <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <Link href="/list-space" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10">
+              <Link href="/list-space" prefetch={false} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10">
                 List your space <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
